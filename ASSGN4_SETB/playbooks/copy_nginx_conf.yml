@@ -1,0 +1,29 @@
+---
+- name: Copy nginx configuration to all Debian family hosts
+  hosts: debian_family
+  become: yes
+  tasks:
+    - name: Copy nginx.conf.j2 template
+      template:
+        src: ../templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/example.com.conf
+
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/example.com.conf
+        dest: /etc/nginx/sites-enabled/example.com.conf
+        state: link
+
+    - name: Test nginx configuration
+      command: nginx -t
+      register: nginx_test
+      ignore_errors: yes
+
+    - name: Display nginx test results
+      debug:
+        var: nginx_test.stdout
+
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded

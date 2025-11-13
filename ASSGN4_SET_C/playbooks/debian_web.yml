@@ -1,0 +1,6 @@
+---
+- name: Configure Apache Web Server on Debian family
+  hosts: debian_family
+  become: yes
+  roles:
+    - apache

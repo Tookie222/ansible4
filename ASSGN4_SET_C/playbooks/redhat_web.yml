@@ -1,0 +1,6 @@
+---
+- name: Configure httpd Web Server on RedHat family
+  hosts: redhat_family
+  become: yes
+  roles:
+    - httpd

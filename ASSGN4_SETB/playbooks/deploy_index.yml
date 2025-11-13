@@ -1,0 +1,12 @@
+---
+- name: Deploy custom index.html to all Debian family hosts
+  hosts: debian_family
+  become: yes
+  tasks:
+    - name: Copy index.html.j2 to nginx default page
+      template:
+        src: ../templates/index.html.j2
+        dest: /var/www/html/index.nginx-debian.html
+        owner: www-data
+        group: www-data
+        mode: '0644'

@@ -1,0 +1,6 @@
+[debian_family]
+deb1 ansible_host=13.233.152.29 ansible_user=ubuntu
+
+[redhat_family]
+redhat ansible_host=15.206.84.144 ansible_user=ec2-user
+

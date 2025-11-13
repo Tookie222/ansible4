@@ -1,0 +1,16 @@
+---
+- name: Create user using variables
+  hosts: all
+  become: yes
+  vars:
+    username: demo_user
+    comment: "Created via Ansible variable demo"
+  tasks:
+    - name: Create user
+      user:
+        name: "{{ username }}"
+        comment: "{{ comment }}"
+
+    - name: Display user details
+      debug:
+        msg: "User {{ username }} created with comment: {{ comment }}"
